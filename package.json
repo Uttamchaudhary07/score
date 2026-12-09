@@ -1,0 +1,10 @@
+{
+  "name": "screenside",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22 <25" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --check public/app.js && node --test server.test.mjs"
+  }
+}

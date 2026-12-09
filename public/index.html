@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ScreenSide</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand">ScreenSide</span>
+      <span id="role" class="role"></span>
+    </header>
+
+    <section id="host" hidden>
+      <h1>Share your screen</h1>
+      <p id="host-intro" class="intro">Choose a window or display, then pair your phone on the same trusted Wi-Fi.</p>
+      <div class="surface host-controls">
+        <p id="host-status" class="status" role="status">Ready to share</p>
+        <form id="host-login" hidden>
+          <label class="sr-only" for="host-key">Host key</label>
+          <input id="host-key" type="password" placeholder="Host key" autocomplete="current-password" required>
+          <button id="unlock" type="submit">Unlock sharing</button>
+        </form>
+        <div class="actions">
+          <button id="start">Start sharing</button>
+          <button id="stop" class="secondary" disabled>Stop sharing</button>
+        </div>
+        <div id="pairing" hidden>
+          <h2>Pair your phone</h2>
+          <p>Open a pairing link on your phone, then approve that device here.</p>
+          <div id="links"></div>
+          <button id="approve" hidden>Approve device</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewer" hidden>
+      <h1>Mac screen</h1>
+      <div id="pair-form" class="surface host-controls" hidden>
+        <label for="device">Device name</label>
+        <input id="device" maxlength="40" value="Phone browser" autocomplete="off">
+        <button id="pair">Request access</button>
+      </div>
+      <div class="surface screen">
+        <div class="screen-top">
+          <span id="viewer-status" class="status" role="status">Open a pairing link from your Mac</span>
+          <button id="reconnect" class="secondary compact" hidden>Reconnect</button>
+          <button id="compatibility" class="secondary compact" hidden>Try Wi-Fi preview</button>
+        </div>
+        <div class="video-wrap">
+          <video id="video" autoplay muted playsinline aria-label="Live Mac screen"></video>
+          <img id="live-preview" alt="Live Mac screen in Wi-Fi preview mode" hidden>
+          <button id="play" class="play" hidden>Play live screen</button>
+        </div>
+      </div>
+      <section class="surface chat" aria-labelledby="chat-heading">
+        <div class="chat-top">
+          <h2 id="chat-heading">Screen chat</h2>
+          <button id="current" class="secondary compact" disabled>Use current view</button>
+        </div>
+        <p id="frame-status">Your first question uses the screen visible when you send it.</p>
+        <img id="frame-preview" alt="Screen frame attached to this conversation" hidden>
+        <div id="messages" role="log" aria-label="Conversation"></div>
+        <form id="chat-form">
+          <label class="sr-only" for="question">Ask about the screen</label>
+          <textarea id="question" rows="2" maxlength="2000" placeholder="Ask about the screen…" disabled required></textarea>
+          <button id="send" disabled>Send</button>
+        </form>
+        <p id="chat-status" class="status" role="status">Pair your phone to begin.</p>
+      </section>
+    </section>
+    <noscript>Enable JavaScript to share or view your screen.</noscript>
+  </main>
+</body>
+</html>

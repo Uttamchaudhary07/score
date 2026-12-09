@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: screenside
+    runtime: node
+    plan: free
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SCREENSIDE_HOST_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
